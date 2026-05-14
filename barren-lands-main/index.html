@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Converting Barren Lands into Green Zones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-image: url('https://images.unsplash.com/photo-1476231682828-37e571bc172f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #2d2a2ad2;
+            line-height: 1.6;
+        }
+
+        .overlay {
+            background-color: rgba(158, 241, 188, 0.863);
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #0c5422;
+            color: rgba(34, 152, 76, 0.773);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(193, 222, 89, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 4px;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #2E8B57;
+            color: white;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .main-title {
+            text-align: left;
+            margin: 2rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #2E8B57;
+            color: #1b5b0cb7;
+        }
+
+        .login-container {
+            background-color: white;
+            max-width: 600px;
+            margin: 3rem auto;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #2E8B57;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #2E8B57;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #3CB371;
+        }
+
+        .social-login {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .social-login p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f4f4f4;
+            color: #333;
+            text-align: center;
+            line-height: 40px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: #2E8B57;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .home-content {
+            padding: 2rem 0;
+        }
+
+        .home-content h2 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        .home-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .video-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .video-item {
+            flex: 1 1 300px;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-item iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .video-item h3 {
+            margin: 1rem 0 0.5rem;
+            color: #2E8B57;
+        }
+
+        .contact-section {
+            padding: 2rem 0;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+            grid-column: 1 / -1;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            grid-column: 1 / -1;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: #2E8B57;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .contact-btn:hover {
+            background-color: #3CB371;
+        }
+
+        .contact-details {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .contact-map {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        footer {
+            background-color: #2E8B57;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+
+        .error {
+            color: #ff0000;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-field {
+            border-color: #ff0000 !important;
+
+        }
+
+        .success-field {
+            border-color: #2E8B57 !important;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Registration specific styles */
+        .land-selection {
+            margin-top: 2rem;
+            border-top: 1px solid #ddd;
+            padding-top: 2rem;
+        }
+
+        .land-options {
+            display: none;
+            margin-top: 1rem;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .land-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .land-card:hover {
+            border-color: #2E8B57;
+        }
+
+        .land-card input {
+            margin-right: 1rem;
+        }
+
+        .land-card img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 1rem;
+        }
+
+        .land-card-info h4 {
+            color: #2E8B57;
+            margin-bottom: 0.3rem;
+        }
+
+        .land-card-info p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .confirmation-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: #f0f8f0;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .confirmation-message h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        /* Added styles for better spacing and typography */
+        .mission-statement {
+            background-color: #f0f8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #2E8B57;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #2E8B57;
+        }
+
+        .team-section {
+            margin-top: 2rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .team-member {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #2E8B57;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .video-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay">
+        <header>
+            <div class="container header-content">
+                <a href="#" class="logo">Green Revival</a>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')">Home</a></li>
+                        <li><a href="#" onclick="showSection('about')">About</a></li>
+                        <li><a href="#" onclick="showSection('registration')">Registration</a></li>
+                        <li><a href="#" onclick="showSection('contact')">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <h1 class="main-title">Converting Barren Lands into Green Zones</h1>
+
+            <!-- Home Section -->
+            <section id="home" class="home-content">
+                <h2>Welcome to Our Green Initiative</h2>
+                <p>Our mission is to transform barren and degraded lands into thriving green zones through sustainable
+                    practices and community involvement. By implementing innovative techniques and engaging local
+                    communities, we aim to restore ecosystems, combat climate change, and create sustainable
+                    livelihoods.</p>
+
+                <p>Every year, millions of hectares of land become barren due to deforestation, overgrazing, and
+                    unsustainable agricultural practices. Our project focuses on reversing this trend by planting native
+                    species, improving soil quality, and implementing water conservation methods.</p>
+
+                <div class="mission-statement">
+                    <p><span class="highlight">In India, there are many barren lands.</span> Our aim is to create an
+                        eco-friendly platform for people who are interested in planting trees but don't know where to
+                        plant them. By using this website, we are taking a step toward saving nature and protecting the
+                        Earth.</p>
+                </div>
+
+                <h3>Educational Videos</h3>
+                <p>Here are some videos to learn about how to convert barren lands into green zones:</p>
+
+                <div class="video-container">
+                    <div class="video-item">
+                        <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/aP_GDVr_9xA"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>Converting Barren Lands into Green Areas</h3>
+                        <p>In this video we can see how barren lands are converted into green zones</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/zFmeeMZioio?si=eT80UbyYTQVC6dSL"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>Our Goal: Everyone Can Plant Trees in Barren Lands</h3>
+                        <p>Learn how individuals can contribute to land restoration</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/shEbB_TPDac?si=SDx6iYl8-tBqfMwj"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <h3>Teamwork Achieves Success</h3>
+                        <p>The results after converting barren lands into green zones</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="home-content hidden">
+                <h2>About Our Initiative</h2>
+                <p>Green Revival is a community-driven initiative focused on restoring India's barren lands through
+                    sustainable practices and community engagement. We bridge the gap between people who want to plant
+                    trees and available barren lands that need restoration.</p>
+
+                <div class="mission-statement">
+                    <p><span class="highlight">"By using this platform, we are taking a significant step toward saving
+                            nature and protecting the Earth."</span></p>
+                </div>
+
+                <h3>Our Mission</h3>
+                <p>To create a network of environmentally conscious individuals and organizations working together to:
+                </p>
+                <ul>
+                    <li>Identify and map barren lands across India</li>
+                    <li>Connect landowners with volunteers and environmentalists</li>
+                    <li>Provide resources and knowledge for effective land restoration</li>
+                    <li>Monitor and maintain restored green zones</li>
+                </ul>
+
+                <div class="team-section">
+                    <h3>Our Team</h3>
+                    <p>Our team consists of environmental scientists, agronomists, and community development experts
+                        working together to create sustainable solutions for reducing barren lands.</p>
+
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="devi.jpg" alt="Team Member">
+                            <h4>ch.Devi</h4>
+                            <p>  community Coordinator</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="anu.jpg" alt="Team Member">
+                            <h4>N.Nirosha</h4>
+                            <p>Founder&Environmental Scientist</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="chinnari.jpg" alt="Team Member">
+                            <h4>k.lakshmi parvathi</h4>
+                            <p>  Soil Specialist</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="sri.jpg" alt="Team Member">
+                            <h4>B.srihitha</h4>
+                            <p>  Community Coordinator</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="kaveri.jpg" alt="Team Member">
+                            <h4>B.kaveri</h4>
+                            <p>  land management producer</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <h3>Our Approach</h3>
+                <p>We follow a four-step approach to land restoration:</p>
+                <ol>
+                    <li><strong>Assessment:</strong> Detailed analysis of soil conditions and local ecosystem</li>
+                    <li><strong>Planning:</strong> Customized solutions for each location</li>
+                    <li><strong>Implementation:</strong> Community-driven execution</li>
+                    <li><strong>Monitoring:</strong> Long-term tracking of results</li>
+                </ol>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="contact-section hidden">
+                <h2>Contact Us</h2>
+                <p>Have questions or want to get involved in our initiative? Reach out to us through any of the
+                    following channels:</p>
+
+                <div class="contact-info">
+                    <h3>Our Contact Information</h3>
+
+                    <div class="contact-details">
+                        <h4>Headquarters</h4>
+                        <p><strong>Address:</strong> 123 Green Street, Eco City, EC 12345</p>
+                        <p><strong>Email:</strong> nulakanirosha@gmail.com</p>
+                        <p><strong>Phone:</strong> +91 8790630768</p>
+
+                        <h4>Contact Online</h4>
+                        <p><strong>Andhra Pradesh Coordinator:</strong> +91 9876543210</p>
+                        <p><strong>General Inquiries:</strong> info@greenrevival.org</p>
+
+                        <a href="tel:+918790630768" class="contact-btn">Emergency Hotline</a>
+                    </div>
+
+                    <div class="contact-map">
+                        <h4>Our Location</h4>
+                        <!-- Placeholder for map -->
+                        <div
+                            style="background: #ddd; height: 200px; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+                            [Map would be displayed here]
+                        </div>
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d486418.4989031167!2d82.93292534142539!3d17.737828238860917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a39431389e6973f%3A0x92d9c20395498468!2sVisakhapatnam%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1749617823459!5m2!1sen!2sin"
+                            width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <p style="margin-top: 1rem;">We're located in the heart of the city, easily accessible by public
+                            transportation.</p>
+                    </div>
+
+                    <div class="contact-form">
+                        <h4>Send us a Message</h4>
+                        <form id="contactForm">
+                            <input type="text" placeholder="Your Name" required>
+                            <input type="email" placeholder="Your Email" required>
+                            <input type="text" placeholder="Subject">
+                            <textarea placeholder="Your Message" required></textarea>
+                            <button type="submit" class="contact-btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registration Section -->
+            <section id="registration" class="home-content hidden">
+                <h2>Join Our Movement</h2>
+                <p>Register to become part of our growing community of environmental enthusiasts, volunteers, and
+                    supporters.</p>
+
+                <div class="login-container">
+                    <h2>Registration Form</h2>
+                    <form id="registrationForm">
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name"
+                                placeholder="Enter your full name (letters only, min 4 chars)">
+                            <div id="nameError" class="error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" placeholder="Enter your email">
+                            <div id="emailError" class="error"></div>
+                        </div>
+                       
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <div style="display: flex; align-items: center;">
+                                <span
+                                    style="padding: 0.8rem; background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px 0 0 4px;">+91</span>
+                                <input type="text" id="phone" placeholder="Enter 10-digit phone number" maxlength="10"
+                                    style="border-radius: 0 4px 4px 0; margin-left: -1px;">
+                            </div>
+                            <div id="phoneError" class="error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-role">I want to:</label>
+                            <select id="reg-role">
+                                <option value="">-- Select Your Role --</option>
+                                <option value="volunteer">Volunteer for planting</option>
+                                <option value="landowner">Register my barren land</option>
+                                <option value="donor">Donate to the cause</option>
+                                <option value="all">All of the above</option>
+                            </select>
+                            <div id="roleError" class="error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-district">Select District</label>
+                            <select id="reg-district" onchange="showLandOptions(this.value)">
+                                <option value="">-- Select Your District --</option>
+                                <option value="srikakulam">Srikakulam</option>
+                                <option value="vijayanagaram">Vijayanagaram</option>
+                                <option value="visakhapatnam">Visakhapatnam</option>
+                                <option value="east-godavari">East Godavari</option>
+                                <option value="west-godavari">West Godavari</option>
+                                <option value="krishna">Krishna</option>
+                                <option value="guntur">Guntur</option>
+                                <option value="prakasam">Prakasam</option>
+                                <option value="nellore">Nellore</option>
+                                <option value="kadapa">Kadapa</option>
+                            </select>
+                            <div id="districtError" class="error"></div>
+                        </div>
+
+                        <div id="land-selection" class="land-selection">
+                            <h3>Select Barren Land to Adopt</h3>
+                            <p>Choose from available barren lands in your district:</p>
+
+
+                            <div id="srikakulam-lands" class="land-options">
+                                <div class="land-card">
+                                    <input type="radio" name="land-selection" id="land1" value="land1" required>
+                                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80"
+                                        alt="Barren Land in Srikakulam">
+                                    <div class="land-card-info">
+                                        <h4>Kalinga Wasteland</h4>
+                                        <p>5 acres, Srikakulam District</p>
+                                        <p>Former agricultural land, degraded since 2010</p>
+                                    </div>
+                                </div>
+                                <div class="land-card">
+                                    <input type="radio" name="land-selection" id="land2" value="land2">
+                                    <img src="https://images.unsplash.com/photo-1516054575922-f0b8eeadec1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80"
+                                        alt="Barren Land in Srikakulam">
+                                    <div class="land-card-info">
+                                        <h4>Coastal Barren Patch</h4>
+                                        <p>3 acres, Srikakulam District</p>
+                                        <p>Affected by soil salinity, needs restoration</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="visakhapatnam-lands" class="land-options">
+                                <div class="land-card">
+                                    <input type="radio" name="land-selection" id="land3" value="land3">
+                                    <img src="https://images.unsplash.com/photo-1560258018-c7db7645254e?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80"
+                                        alt="Barren Land in Visakhapatnam">
+                                    <div class="land-card-info">
+                                        <h4>Araku Valley Degraded Land</h4>
+                                        <p>8 acres, Visakhapatnam District</p>
+                                        <p>Former forest area, needs native species planting</p>
+                                    </div>
+                                </div>
+                                <div class="land-card">
+                                    <input type="radio" name="land-selection" id="land4" value="land4">
+                                    <img src="https://images.unsplash.com/photo-1516054575922-f0b8eeadec1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80"
+                                        alt="Barren Land in Visakhapatnam">
+                                    <div class="land-card-info">
+                                        <h4>Araku Valley Degraded Land</h4>
+                                        <p>8 acres, Visakhapatnam District</p>
+                                        <p>Former forest area, needs native species planting</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <button type="button" class="login-btn" onclick="validateForm()">Register Now</button>
+                    </form>
+
+                    <div id="confirmation-message" class="confirmation-message">
+                        <h3>Thank You for Registering!</h3>
+                        <p>We've received your registration and will contact you shortly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rest of the HTML content remains the same -->
+
+            <script>
+
+                // Function to show selected section and hide others
+                function showSection(sectionId) {
+                    document.querySelectorAll('main section').forEach(section => {
+                        section.classList.add('hidden');
+                    });
+                    document.getElementById(sectionId).classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                }
+
+                // Function to show land options based on selected district
+                function showLandOptions(district) {
+                    document.querySelectorAll('.land-options').forEach(option => {
+                        option.style.display = 'none';
+                    });
+
+                    const selectedOption = document.getElementById(`${district}-lands`);
+                    if (selectedOption) {
+                        selectedOption.style.display = 'block';
+                        document.getElementById('land-selection').style.display = 'block';
+                    } else {
+                        document.getElementById('land-selection').style.display = 'none';
+                    }
+                }
+
+                // Validate name field - only alphabets and minimum 4 characters
+                function validateName() {
+                    const name = document.getElementById('reg-name').value.trim();
+                    const nameError = document.getElementById('nameError');
+                    const nameField = document.getElementById('reg-name');
+
+                    // Clear previous error
+                    nameError.textContent = '';
+                    nameError.style.display = 'none';
+                    nameField.classList.remove('error-field', 'success-field');
+
+                    if (name === '') {
+                        nameError.textContent = 'Full name is required';
+                        nameError.style.display = 'block';
+                        nameField.classList.add('error-field');
+                        return false;
+                    }
+
+                    if (!/^[a-zA-Z ]+$/.test(name)) {
+                        nameError.textContent = 'Name should contain only alphabets and spaces';
+                        nameError.style.display = 'block';
+                        nameField.classList.add('error-field');
+                        return false;
+                    }
+
+                    if (name.length < 4) {
+                        nameError.textContent = 'Name should be at least 4 characters';
+                        nameError.style.display = 'block';
+                        nameField.classList.add('error-field');
+                        return false;
+                    }
+
+                    nameField.classList.add('success-field');
+                    return true;
+                }
+
+                // Validate email field
+                function validateEmail() {
+                    const email = document.getElementById('reg-email').value.trim();
+                    const emailError = document.getElementById('emailError');
+                    const emailField = document.getElementById('reg-email');
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                    // Clear previous error
+                    emailError.textContent = '';
+                    emailError.style.display = 'none';
+                    emailField.classList.remove('error-field', 'success-field');
+
+                    if (email === '') {
+                        emailError.textContent = 'Email is required';
+                        emailError.style.display = 'block';
+                        emailField.classList.add('error-field');
+                        return false;
+                    }
+
+                    if (!emailRegex.test(email)) {
+                        emailError.textContent = 'Please enter a valid email address (e.g., example@domain.com)';
+                        emailError.style.display = 'block';
+                        emailField.classList.add('error-field');
+                        return false;
+                    }
+
+                    emailField.classList.add('success-field');
+                    return true;
+                }
+
+                
+                function validatePhone() {
+                    const phone = document.getElementById('phone').value.trim();
+                    const phoneError = document.getElementById('phoneError');
+                    const phoneField = document.getElementById('phone');
+                    const phoneRegex = /^[6-9]\d{9}$/; // Indian mobile numbers start with 6-9
+
+                    // Clear previous error
+                    phoneError.textContent = '';
+                    phoneError.style.display = 'none';
+                    phoneField.classList.remove('error-field', 'success-field');
+
+                    if (phone === '') {
+                        phoneError.textContent = 'Phone number is required';
+                        phoneError.style.display = 'block';
+                        phoneField.classList.add('error-field');
+                        return false;
+                    }
+
+                    if (!phoneRegex.test(phone)) {
+                        phoneError.textContent = 'Please enter a valid 10-digit Indian mobile number (should start with 6-9)';
+                        phoneError.style.display = 'block';
+                        phoneField.classList.add('error-field');
+                        return false;
+                    }
+
+                    phoneField.classList.add('success-field');
+                    return true;
+                }
+
+                // Validate role selection
+                function validateRole() {
+                    const role = document.getElementById('reg-role').value;
+                    const roleError = document.getElementById('roleError');
+                    const roleField = document.getElementById('reg-role');
+
+                    // Clear previous error
+                    roleError.textContent = '';
+                    roleError.style.display = 'none';
+                    roleField.classList.remove('error-field', 'success-field');
+
+                    if (role === '') {
+                        roleError.textContent = 'Please select your role';
+                        roleError.style.display = 'block';
+                        roleField.classList.add('error-field');
+                        return false;
+                    }
+
+                    roleField.classList.add('success-field');
+                    return true;
+                }
+
+                // Validate district selection
+                function validateDistrict() {
+                    const district = document.getElementById('reg-district').value;
+                    const districtError = document.getElementById('districtError');
+                    const districtField = document.getElementById('reg-district');
+
+                    // Clear previous error
+                    districtError.textContent = '';
+                    districtError.style.display = 'none';
+                    districtField.classList.remove('error-field', 'success-field');
+
+                    if (district === '') {
+                        districtError.textContent = 'Please select your district';
+                        districtError.style.display = 'block';
+                        districtField.classList.add('error-field');
+                        return false;
+                    }
+
+                    districtField.classList.add('success-field');
+                    return true;
+                }
+
+                // Phone number input validation - allows only numbers
+                // document.getElementById('phone').addEventListener('input', function (e) {
+                //     this.value = this.value.replace(/[^0-9]/g, '');
+                //     validatePhone();
+                // });
+                // Phone number input validation - allows only numbers
+                document.getElementById('phone').addEventListener('input', function (e) {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                    validatePhone();
+                });
+
+                // Real-time validation for name field - only allow alphabets and spaces
+                document.getElementById('reg-name').addEventListener('input', function (e) {
+                    this.value = this.value.replace(/[^a-zA-Z ]/g, '');
+                });
+
+                // Add event listeners for validation
+                document.getElementById('reg-name').addEventListener('blur', validateName);
+                document.getElementById('reg-email').addEventListener('blur', validateEmail);
+                document.getElementById('phone').addEventListener('blur', validatePhone);
+                document.getElementById('reg-role').addEventListener('change', validateRole);
+                document.getElementById('reg-district').addEventListener('change', validateDistrict);
+
+                // Main form validation function
+                function validateForm() {
+                    const isNameValid = validateName();
+                    const isEmailValid = validateEmail();
+                    const isPhoneValid = validatePhone();
+                    const isRoleValid = validateRole();
+                    const isDistrictValid = validateDistrict();
+
+                    if (isNameValid && isEmailValid && isPhoneValid && isRoleValid && isDistrictValid) {
+                        // Form is valid, proceed with submission
+                        submitRegistration();
+                    } else {
+                        // Show error messages
+                        if (!isNameValid) validateName();
+                        if (!isEmailValid) validateEmail();
+                        if (!isPhoneValid) validatePhone();
+                        if (!isRoleValid) validateRole();
+                        if (!isDistrictValid) validateDistrict();
+
+                        // Scroll to the first error
+                        const firstError = document.querySelector('.error-field');
+                        if (firstError) {
+                            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                }
+
+
+                function submitRegistration() {
+                    // Get form values
+                    const name = document.getElementById('reg-name').value.trim();
+                    const email = document.getElementById('reg-email').value.trim();
+                    const phone = '+91' + document.getElementById('phone').value.trim(); // Add +91 prefix
+                    const role = document.getElementById('reg-role').value;
+                    const district = document.getElementById('reg-district').value;
+                    const land = document.querySelector('input[name="land-selection"]:checked')?.value || '';
+
+                    // Here you would typically send the data to your backend
+                    // For demonstration, we'll just show the confirmation message
+                    document.getElementById('registrationForm').style.display = 'none';
+                    document.getElementById('confirmation-message').style.display = 'block';
+                    document.getElementById('confirmation-message').scrollIntoView({ behavior: 'smooth' });
+
+                    // For debugging, you can log the values including the formatted phone number
+                    console.log({ name, email, phone, role, district, land });
+                }
+
+            </script>
+</body>
+
+</html>
